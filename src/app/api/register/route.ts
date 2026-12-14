@@ -1,5 +1,3 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { NextResponse } from "next/server";
 import { normalizeRegistration, validateRegistration } from "@/lib/validation";
 import { CONTACT, EVENT } from "@/lib/event";
@@ -91,7 +89,9 @@ export async function POST(request: Request) {
     const safeName = escapeHtml(firstName);
     const eventDate = "December 17th – 18th, 2026";
     const eventVenue = EVENT.venue;
-    const templateBase64 = (await readFile(path.join(process.cwd(), "public", "img", "Template.png"))).toString("base64");
+    const assetBaseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? process.env.SITE_URL ?? new URL(request.url).origin;
+    const templateUrl = new URL("/img/Template.png", assetBaseUrl).toString();
+    const safeTemplateUrl = escapeHtml(templateUrl);
     const address = "Plot 4–6, Block 1, Industrial Opic Estate, Agbara, Ogun State";
     const emailContent = {
       text: `Hi ${firstName},
@@ -116,7 +116,7 @@ ${address}
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;">
           <tr>
             <td align="center" style="padding:0 12px;">
-              <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" background="cid:template-background" style="width:100%;max-width:600px;background-color:#ffffff;background-image:url('cid:template-background');background-repeat:no-repeat;background-position:top center;background-size:100% auto;font-family:Arial,Helvetica,sans-serif;color:#171717;">
+              <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" background="${safeTemplateUrl}" style="width:100%;max-width:600px;background-color:#ffffff;background-image:url('${safeTemplateUrl}');background-repeat:no-repeat;background-position:top center;background-size:100% auto;font-family:Arial,Helvetica,sans-serif;color:#171717;">
                 <tr>
                   <td align="center" style="padding:340px 32px 36px;text-align:center;">
                     <p style="margin:0 0 24px;font-size:18px;line-height:1.5;">Hi ${safeName},</p>
@@ -149,13 +149,6 @@ ${address}
         to: [values.email],
         subject: "Your Sedaap Supreme RED Flavour Fest registration",
         ...emailContent,
-        attachments: [
-          {
-            filename: "Template.png",
-            content: templateBase64,
-            content_id: "template-background",
-          },
-        ],
       }),
       signal: AbortSignal.timeout(10_000),
     });
