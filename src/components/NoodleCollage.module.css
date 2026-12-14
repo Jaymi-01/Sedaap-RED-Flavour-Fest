@@ -1,0 +1,75 @@
+.section {
+  position: relative;
+  z-index: 0;
+  margin-top: -1px;
+}
+
+.stage {
+  --ring: clamp(10px, 1.5vw, 30px);
+  position: relative;
+  overflow: hidden;
+  height: clamp(300px, 46vw, 900px);
+}
+
+.disc {
+  position: absolute;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--red-deep) url("/img/red-texture.jpg") center / 700px;
+  box-shadow: 0 0 0 var(--ring) #a30000, 0 0 0 calc(var(--ring) + 6px) rgba(40, 0, 0, 0.28), 0 20px 40px rgba(40, 0, 0, 0.4);
+}
+
+.left {
+  width: 44%;
+  aspect-ratio: 1;
+  left: -9%;
+  top: 6%;
+  z-index: 1;
+}
+.right {
+  width: 44%;
+  aspect-ratio: 1;
+  right: -9%;
+  top: 6%;
+  z-index: 1;
+}
+.cover {
+  object-fit: cover;
+}
+
+.center {
+  width: 60%;
+  aspect-ratio: 1;
+  left: 20%;
+  top: 3%;
+  z-index: 3;
+}
+.bowl {
+  position: absolute;
+  inset: -2%;
+  will-change: transform;
+}
+.bowl img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.peek {
+  position: absolute;
+  width: 26%;
+  top: -17%;
+  z-index: 2;
+  opacity: 0.95;
+  filter: drop-shadow(0 10px 14px rgba(40, 0, 0, 0.4));
+}
+.peek img {
+  width: 100%;
+  height: auto;
+}
+.peekL {
+  left: 12%;
+}
+.peekR {
+  right: 12%;
+}
