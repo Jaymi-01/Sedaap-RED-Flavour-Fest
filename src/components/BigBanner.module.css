@@ -1,0 +1,73 @@
+.section {
+  position: relative;
+  padding: clamp(1.5rem, 3vw, 3.5rem) var(--gutter) clamp(2.5rem, 5vw, 5.5rem);
+  text-align: center;
+  overflow: hidden;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: 0.28em;
+  padding: 0.5em 0;
+  font-family: var(--font-impact);
+  font-size: clamp(3.2rem, 13.5vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: 0.015em;
+  color: var(--red);
+  text-transform: uppercase;
+  cursor: default;
+}
+@media (min-width: 760px) {
+  .row {
+    flex-wrap: nowrap;
+    font-size: clamp(3rem, 8.3vw, 14rem);
+  }
+}
+
+.token {
+  display: inline-flex;
+  align-items: center;
+}
+
+.chWrap {
+  display: inline-block;
+}
+
+.ch {
+  display: inline-block;
+  transform: scaleY(var(--s));
+  animation: breathe 2.2s ease-in-out var(--d) infinite alternate;
+  will-change: transform;
+}
+.row:hover .ch {
+  animation-duration: 0.7s;
+}
+
+@keyframes breathe {
+  from {
+    transform: scaleY(var(--s));
+  }
+  to {
+    transform: scaleY(calc(var(--s) * 1.12));
+  }
+}
+
+.meta {
+  margin-top: clamp(1rem, 2vw, 2rem);
+  font-size: clamp(1.25rem, 2.9vw, 3.3rem);
+  color: #fff;
+  line-height: 1.15;
+}
+.meta span {
+  font-size: 0.8em;
+}
+
+/* On narrow screens drop the bullets so it wraps cleanly into two lines */
+@media (max-width: 759px) {
+  .bullet {
+    display: none;
+  }
+}
