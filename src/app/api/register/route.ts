@@ -98,8 +98,8 @@ You're officially on the guest list for The RED Flavour Fest, brought to you by 
 Come ready to party, play, connect and savour something deliciously different!
 
 Event: The RED Flavour Fest
-Date: [Insert Event Date]
-Venue: [Insert Event Venue]
+Date: 17th - 18th December | 2PM
+Venue: Unilag
 
 Get ready to turn up the flavour!
 
@@ -119,8 +119,8 @@ Seedap Supreme Noodles · Plot 4–6, Block 1, Industrial Opic Estate, Agbara, O
         <td align="center" style="padding:24px 12px;background:#ffffff;text-align:center;">
           <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:620px;background:#ffffff;text-align:center;">
             <tr>
-              <td align="center" style="padding:28px 24px;background:#ea0000;">
-                <img src="cid:logo-image" width="180" alt="Sedaap Supreme RED Flavour Fest" style="display:block;width:180px;max-width:100%;height:auto;border:0;margin:0 auto;">
+              <td align="center" style="padding:0;background:#ffffff;text-align:center;">
+                <img src="cid:logo-image" width="620" alt="Sedaap Supreme RED Flavour Fest" style="display:block;width:100%;max-width:620px;height:auto;border:0;margin:0 auto;">
               </td>
             </tr>
             <tr>
@@ -130,8 +130,8 @@ Seedap Supreme Noodles · Plot 4–6, Block 1, Industrial Opic Estate, Agbara, O
                 <p style="margin:0 0 20px;">You're officially on the guest list for The RED Flavour Fest, brought to you by Sedaap Supreme! Get ready for two exciting days of flavour, aroma, music, games and unforgettable moments as you experience the delicious taste of the NEW Sedaap Supreme RED Noodles.</p>
                 <p style="margin:0 0 24px;">Come ready to party, play, connect and savour something deliciously different!</p>
                 <p style="margin:0 0 4px;"><strong>Event:</strong> The RED Flavour Fest</p>
-                <p style="margin:0 0 4px;"><strong>Date:</strong> [Insert Event Date]</p>
-                <p style="margin:0 0 24px;"><strong>Venue:</strong> [Insert Event Venue]</p>
+                <p style="margin:0 0 4px;"><strong>Date:</strong> 17th - 18th December | 2PM</p>
+                <p style="margin:0 0 24px;"><strong>Venue:</strong> Unilag</p>
                 <p style="margin:0 0 40px;font-weight:700;">Get ready to turn up the flavour!</p>
                 <p style="margin:0 0 2px;">Team Sedaap Supreme</p>
               </td>
@@ -162,8 +162,9 @@ Seedap Supreme Noodles · Plot 4–6, Block 1, Industrial Opic Estate, Agbara, O
         html,
         attachments: [{
           content: logoContent,
-          filename: "logo.webp",
-          content_type: "image/webp",
+          filename: "HEADER.png",
+          content_type: "image/png",
+          content_disposition: "inline",
           content_id: "logo-image",
         }],
       }),
