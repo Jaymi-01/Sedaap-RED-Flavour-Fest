@@ -1,0 +1,142 @@
+.hero {
+  position: relative;
+  /* extra top space keeps the logo clear of the floating nav */
+  padding: calc(clamp(1.5rem, 3vw, 3rem) + 4.75rem) 0 clamp(7rem, 11vw, 13rem);
+}
+
+.inner {
+  width: 100%;
+  max-width: 1780px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "logo" "title" "intro" "pack" "form";
+  justify-items: center;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  text-align: center;
+}
+
+.logo {
+  grid-area: logo;
+  width: clamp(150px, 42vw, 230px);
+}
+
+.title {
+  grid-area: title;
+  font-size: clamp(2.9rem, 14vw, 5.6rem);
+  line-height: 0.98;
+  color: #fff;
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
+}
+
+.line {
+  display: block;
+}
+
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.08em 0.04em 0.16em;
+  margin: -0.08em -0.04em -0.16em;
+}
+.word {
+  display: inline-block;
+}
+
+.redBox {
+  display: inline-block;
+  background: var(--ink);
+  padding: 0.02em 0.14em 0.08em;
+  margin: 0 0.02em;
+  transform: rotate(-1.6deg);
+  transition: transform 0.3s;
+  box-shadow: 0 0 0 0 var(--yellow);
+}
+.title:hover .redBox {
+  animation: redPulse 0.9s ease-in-out infinite;
+}
+@keyframes redPulse {
+  0%,
+  100% {
+    transform: rotate(-1.6deg) scale(1);
+    color: #fff;
+  }
+  50% {
+    transform: rotate(1.4deg) scale(1.06);
+    color: var(--red);
+  }
+}
+
+.intro {
+  grid-area: intro;
+  max-width: 32ch;
+  font: 400 clamp(1.02rem, 1.6vw, 1.4rem) / 1.4 var(--font-body);
+}
+
+.pack {
+  grid-area: pack;
+  position: relative;
+  width: min(100%, 640px);
+}
+.packImg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 28px 26px rgba(40, 0, 0, 0.45));
+}
+.packShadow {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -4%;
+  height: 8%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.35), transparent);
+  filter: blur(6px);
+  z-index: -1;
+}
+
+.form {
+  grid-area: form;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: minmax(150px, 0.72fr) minmax(0, 1.7fr) minmax(0, 1.2fr);
+    grid-template-areas:
+      "logo title intro"
+      "pack pack form";
+    align-items: center;
+    column-gap: clamp(1rem, 2.4vw, 3rem);
+    row-gap: clamp(1rem, 2vw, 2.5rem);
+  }
+  .logo {
+    width: clamp(190px, 17.5vw, 340px);
+    justify-self: start;
+    align-self: start;
+  }
+  .title {
+    font-size: clamp(3rem, 6.5vw, 8.4rem);
+  }
+  .intro {
+    max-width: 29ch;
+    justify-self: center;
+    align-self: start;
+    margin-top: clamp(0.5rem, 2.4vw, 3rem);
+  }
+  .pack {
+    justify-self: end;
+    width: min(100%, 880px);
+    margin-top: -1rem;
+  }
+  .form {
+    align-self: start;
+    justify-content: flex-start;
+  }
+}
