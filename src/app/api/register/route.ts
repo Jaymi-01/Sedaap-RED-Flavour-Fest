@@ -39,8 +39,8 @@ function buildEmail(firstName: string) {
   <body style="margin:0;background:#f4f4f4;color:#111;font-family:Arial,Helvetica,sans-serif;">
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f4f4f4;padding:24px 12px;">
       <tr><td align="center">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0"${backgroundAttribute} style="max-width:680px;${backgroundStyle}">
-          <tr><td style="padding:${contentTopPadding} 42px 48px;text-align:center;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:680px;background:#fff;">
+          <tr><td${backgroundAttribute} style="padding:${contentTopPadding} 42px 48px;text-align:center;${backgroundStyle}">
             <p style="margin:0 0 24px;font-size:20px;">Hi ${safeFirstName},</p>
             <h1 style="margin:0 0 28px;font-size:27px;line-height:1.25;">Your registration is confirmed! 🎉</h1>
             <p style="margin:0 auto 28px;max-width:560px;font-size:18px;line-height:1.6;">You’re officially on the guest list for <strong>The RED Flavour Fest</strong>, brought to you by <strong>Sedaap Supreme</strong>! Get ready for two exciting days of flavour, aroma, music, games, and unforgettable moments as you experience the delicious taste of the <strong>NEW Sedaap Supreme RED Noodles</strong>.</p>
