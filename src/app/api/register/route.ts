@@ -1,5 +1,3 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { NextResponse } from "next/server";
 import { normalizeRegistration, validateRegistration } from "@/lib/validation";
 
@@ -88,7 +86,8 @@ export async function POST(request: Request) {
 
     const firstName = values.name.trim().split(/\s+/)[0] ?? values.name;
     const safeFirstName = escapeHtml(firstName);
-    const logoContent = (await readFile(join(process.cwd(), "public", "img", "HEADER.png"))).toString("base64");
+    const assetBaseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? process.env.SITE_URL ?? new URL(request.url).origin;
+    const logoUrl = escapeHtml(new URL("/img/HEADER.png", assetBaseUrl).toString());
     const text = `Hi ${firstName},
 
 Your registration is confirmed! 🎉
@@ -120,7 +119,7 @@ Seedap Supreme Noodles · Plot 4–6, Block 1, Industrial Opic Estate, Agbara, O
           <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:620px;background:#ffffff;text-align:center;">
             <tr>
               <td align="center" style="padding:0;background:#ffffff;text-align:center;">
-                <img src="cid:logo-image" width="620" alt="Sedaap Supreme RED Flavour Fest" style="display:block;width:100%;max-width:620px;height:auto;border:0;margin:0 auto;">
+                <img src="${logoUrl}" width="620" alt="Sedaap Supreme RED Flavour Fest" style="display:block;width:100%;max-width:620px;height:auto;border:0;margin:0 auto;">
               </td>
             </tr>
             <tr>
@@ -160,13 +159,6 @@ Seedap Supreme Noodles · Plot 4–6, Block 1, Industrial Opic Estate, Agbara, O
         subject: "Your Sedaap Supreme RED Flavour Fest registration",
         text,
         html,
-        attachments: [{
-          content: logoContent,
-          filename: "HEADER.png",
-          content_type: "image/png",
-          content_disposition: "inline",
-          content_id: "logo-image",
-        }],
       }),
       signal: AbortSignal.timeout(10_000),
     });
