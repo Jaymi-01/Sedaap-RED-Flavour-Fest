@@ -88,7 +88,7 @@ export async function POST(request: Request) {
 
     const firstName = values.name.trim().split(/\s+/)[0] ?? values.name;
     const safeFirstName = escapeHtml(firstName);
-    const logoContent = (await readFile(join(process.cwd(), "public", "img", "logo.webp"))).toString("base64");
+    const logoContent = (await readFile(join(process.cwd(), "public", "img", "HEADER.png"))).toString("base64");
     const text = `Hi ${firstName},
 
 Your registration is confirmed! 🎉
