@@ -1,0 +1,135 @@
+.section {
+  position: relative;
+  z-index: 1;
+}
+
+.edge {
+  height: 40px;
+  background: url("/wave-edge-down.svg") repeat-x 0 0 / 120px 40px;
+  animation: edge-drift 14s linear infinite reverse;
+}
+@keyframes edge-drift {
+  to {
+    background-position: 120px 0;
+  }
+}
+
+.stage {
+  --paperH: clamp(310px, 33vw, 640px);
+  --overlap: clamp(70px, 12vw, 240px);
+  position: relative;
+  padding-top: clamp(2.5rem, 5vw, 5.5rem);
+  overflow: hidden;
+}
+
+.cutlery {
+  position: absolute;
+  inset: 0 0 calc(var(--paperH) * 0.7) 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.knife,
+.fork {
+  position: absolute;
+  top: -4%;
+  height: 112%;
+  transform-origin: 50% 100%;
+}
+.knife {
+  left: clamp(-3%, 3vw, 12%);
+  width: clamp(48px, 10.5vw, 200px);
+}
+.fork {
+  right: clamp(-3%, 3vw, 12%);
+  width: clamp(54px, 12vw, 228px);
+}
+.knife img,
+.fork img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: drop-shadow(8px 14px 14px rgba(40, 0, 0, 0.45));
+}
+
+.top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: calc(var(--paperH) - var(--overlap));
+}
+
+.banner {
+  width: clamp(190px, 27vw, 520px);
+  margin-bottom: clamp(0.6rem, 1.5vw, 1.6rem);
+}
+.banner img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.25));
+}
+
+.pack {
+  width: min(94vw, 980px);
+}
+.packImg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 30px 28px rgba(30, 0, 0, 0.5));
+}
+
+.paper {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--paperH);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 var(--gutter) calc(var(--paperH) * 0.2);
+  filter: drop-shadow(0 -6px 10px rgba(60, 0, 0, 0.28));
+}
+.paperSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.copy {
+  position: relative;
+  z-index: 2;
+  max-width: min(44rem, 62vw);
+  text-align: center;
+  font: 800 clamp(0.88rem, 1.6vw, 1.7rem) / 1.35 var(--font-body);
+  color: var(--red);
+  text-wrap: balance;
+}
+
+.oil {
+  position: absolute;
+  z-index: 4;
+  bottom: calc(var(--paperH) * -0.04);
+  width: clamp(64px, 11.2vw, 215px);
+}
+.oil img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 10px rgba(40, 0, 0, 0.45));
+}
+.oilL {
+  left: clamp(0.5rem, 4.5vw, 8rem);
+}
+.oilR {
+  right: clamp(0.5rem, 4.5vw, 8rem);
+}
+
+@media (max-width: 700px) {
+  .copy {
+    max-width: 52vw;
+  }
+}
