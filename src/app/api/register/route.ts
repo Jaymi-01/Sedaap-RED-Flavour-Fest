@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { NextResponse } from "next/server";
 import { normalizeRegistration, validateRegistration } from "@/lib/validation";
 
@@ -86,7 +88,7 @@ export async function POST(request: Request) {
 
     const firstName = values.name.trim().split(/\s+/)[0] ?? values.name;
     const safeFirstName = escapeHtml(firstName);
-    const logoUrl = new URL("/img/logo.webp", request.url).toString();
+    const logoContent = (await readFile(join(process.cwd(), "public", "img", "logo.webp"))).toString("base64");
     const text = `Hi ${firstName},
 
 Your registration is confirmed! 🎉
@@ -111,18 +113,18 @@ Seedap Supreme Noodles · Plot 4–6, Block 1, Industrial Opic Estate, Agbara, O
 © 2026 Sedaap Supreme Noodles. All Rights Reserved.`;
     const html = `<!doctype html>
 <html lang="en">
-  <body style="margin:0;background:#f4f4f4;color:#171717;font-family:Arial,Helvetica,sans-serif;">
-    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f4f4f4;">
+  <body style="margin:0;background:#ffffff;color:#171717;font-family:Arial,Helvetica,sans-serif;text-align:center;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#ffffff;text-align:center;">
       <tr>
-        <td align="center" style="padding:24px 12px;">
-          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:620px;background:#ffffff;">
+        <td align="center" style="padding:24px 12px;background:#ffffff;text-align:center;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:620px;background:#ffffff;text-align:center;">
             <tr>
               <td align="center" style="padding:28px 24px;background:#ea0000;">
-                <img src="${logoUrl}" width="180" alt="Sedaap Supreme RED Flavour Fest" style="display:block;width:180px;max-width:100%;height:auto;border:0;">
+                <img src="cid:logo-image" width="180" alt="Sedaap Supreme RED Flavour Fest" style="display:block;width:180px;max-width:100%;height:auto;border:0;margin:0 auto;">
               </td>
             </tr>
             <tr>
-              <td style="padding:40px 36px 32px;font-size:16px;line-height:1.65;">
+              <td align="center" style="padding:40px 36px 32px;background:#ffffff;font-size:16px;line-height:1.65;text-align:center;">
                 <p style="margin:0 0 20px;">Hi ${safeFirstName},</p>
                 <p style="margin:0 0 20px;font-weight:700;">Your registration is confirmed! 🎉</p>
                 <p style="margin:0 0 20px;">You're officially on the guest list for The RED Flavour Fest, brought to you by Sedaap Supreme! Get ready for two exciting days of flavour, aroma, music, games and unforgettable moments as you experience the delicious taste of the NEW Sedaap Supreme RED Noodles.</p>
@@ -135,7 +137,7 @@ Seedap Supreme Noodles · Plot 4–6, Block 1, Industrial Opic Estate, Agbara, O
               </td>
             </tr>
             <tr>
-              <td style="padding:20px 36px 28px;background:#fafafa;color:#686868;font-size:12px;line-height:1.6;text-align:center;">
+              <td align="center" style="padding:20px 36px 28px;background:#ffffff;color:#686868;font-size:12px;line-height:1.6;text-align:center;">
                 <p style="margin:0;">Seedap Supreme Noodles · Plot 4–6, Block 1, Industrial Opic Estate, Agbara, Ogun State</p>
                 <p style="margin:4px 0 0;">© 2026 Sedaap Supreme Noodles. All Rights Reserved.</p>
               </td>
@@ -158,6 +160,12 @@ Seedap Supreme Noodles · Plot 4–6, Block 1, Industrial Opic Estate, Agbara, O
         subject: "Your Sedaap Supreme RED Flavour Fest registration",
         text,
         html,
+        attachments: [{
+          content: logoContent,
+          filename: "logo.webp",
+          content_type: "image/webp",
+          content_id: "logo-image",
+        }],
       }),
       signal: AbortSignal.timeout(10_000),
     });
