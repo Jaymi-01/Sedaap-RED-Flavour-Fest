@@ -78,12 +78,12 @@ export interface LineupSlot {
 }
 
 export const LINEUP: LineupSlot[] = [
-  { id: "perf-1", role: "Music Performance", name: "TBA", day: "Performing 18th", image: "/img/artist.jpg" },
-  { id: "perf-2", role: "Music Performance", name: "TBA", day: "Performing 18th", image: "/img/artist.jpg" },
-  { id: "dj", role: "DJ", name: "TBA", day: "Performing 18th", image: "/img/artist.jpg" },
-  { id: "mc", role: "MC", name: "TBA", day: "Performing 18th", image: "/img/artist.jpg" },
-  { id: "guest-1", role: "Guest", name: "TBA", day: "Performing 18th", image: "/img/artist.jpg" },
-  { id: "guest-2", role: "Guest", name: "TBA", day: "Performing 18th", image: "/img/artist.jpg" },
+  { id: "perf-1", role: "Music Performance", name: "Reekado Banks", day: "Performing 17th", image: "/img/REEKADOO BANKS.jpeg" },
+  { id: "perf-2", role: "Music Performance", name: "Skales", day: "Performing 18th", image: "/img/SKALES.png" },
+  { id: "dj", role: "DJ", name: "TBA", day: "Performing 18th", image: "/img/placeholder.png" },
+  { id: "mc", role: "MC", name: "TBA", day: "Performing 18th", image: "/img/placeholder.png" },
+  { id: "guest-1", role: "Guest", name: "TBA", day: "Performing 18th", image: "/img/placeholder.png" },
+  { id: "guest-2", role: "Guest", name: "TBA", day: "Performing 18th", image: "/img/placeholder.png" },
 ];
 
 /** Navigation targets — each `id` must match a section id on the page. */
