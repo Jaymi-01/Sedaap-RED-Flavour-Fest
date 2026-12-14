@@ -28,18 +28,19 @@ function buildEmail(firstName: string) {
   const safeVenue = escapeHtml(EVENT.venue);
   const siteUrl = process.env.PUBLIC_SITE_URL?.replace(/\/+$/, "");
   const templateUrl = siteUrl ? `${siteUrl}/img/Template.png` : "";
-  const header = templateUrl
-    ? `<td role="presentation" height="390" style="height:390px;background:#050505 url('${templateUrl}') center top / 100% auto no-repeat;"></td>`
-    : `<td style="background:#050505;padding:70px 20px;text-align:center;border-bottom:8px solid #e50914;"><div style="font-size:38px;line-height:1;font-weight:900;color:#fff;">THE <span style="color:#e50914;">RED</span> EXPERIENCE</div></td>`;
+  const backgroundStyle = templateUrl
+    ? `background:#fff url('${templateUrl}') center top / 100% auto no-repeat;`
+    : "background:#fff;";
+  const backgroundAttribute = templateUrl ? ` background="${templateUrl}"` : "";
+  const contentTopPadding = templateUrl ? "390px" : "42px";
   const text = `Hi ${firstName},\n\nYour registration is confirmed! 🎉\n\nYou’re officially on the guest list for The RED Flavour Fest, brought to you by Sedaap Supreme! Get ready for two exciting days of flavour, aroma, music, games, and unforgettable moments as you experience the delicious taste of the NEW Sedaap Supreme RED Noodles.\n\nCome ready to party, play, connect, and savour something deliciously different!\n\nEvent: The RED Flavour Fest\nDate: ${EVENT.dateLabel}\nVenue: ${EVENT.venue}\n\nGet ready to turn up the flavour!\n\nTeam Sedaap Supreme`;
   const html = `<!doctype html>
 <html lang="en">
   <body style="margin:0;background:#f4f4f4;color:#111;font-family:Arial,Helvetica,sans-serif;">
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f4f4f4;padding:24px 12px;">
       <tr><td align="center">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:680px;background:#fff;">
-          <tr>${header}</tr>
-          <tr><td style="padding:42px 42px 48px;text-align:center;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0"${backgroundAttribute} style="max-width:680px;${backgroundStyle}">
+          <tr><td style="padding:${contentTopPadding} 42px 48px;text-align:center;">
             <p style="margin:0 0 24px;font-size:20px;">Hi ${safeFirstName},</p>
             <h1 style="margin:0 0 28px;font-size:27px;line-height:1.25;">Your registration is confirmed! 🎉</h1>
             <p style="margin:0 auto 28px;max-width:560px;font-size:18px;line-height:1.6;">You’re officially on the guest list for <strong>The RED Flavour Fest</strong>, brought to you by <strong>Sedaap Supreme</strong>! Get ready for two exciting days of flavour, aroma, music, games, and unforgettable moments as you experience the delicious taste of the <strong>NEW Sedaap Supreme RED Noodles</strong>.</p>
