@@ -86,7 +86,13 @@ export async function POST(request: Request) {
 
     const firstName = values.name.trim().split(/\s+/)[0] ?? values.name;
     const safeFirstName = escapeHtml(firstName);
-    const assetBaseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? process.env.SITE_URL ?? new URL(request.url).origin;
+    const forwardedHost = request.headers.get("x-forwarded-host")?.split(",")[0]?.trim()
+      ?? request.headers.get("host");
+    const forwardedProtocol = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() ?? "https";
+    const requestBaseUrl = forwardedHost ? `${forwardedProtocol}://${forwardedHost}` : new URL(request.url).origin;
+    const assetBaseUrl = process.env.NEXT_PUBLIC_SITE_URL
+      ?? process.env.SITE_URL
+      ?? (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : requestBaseUrl);
     const logoUrl = escapeHtml(new URL("/img/HEADER.png", assetBaseUrl).toString());
     const text = `Hi ${firstName},
 
