@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { normalizeRegistration, validateRegistration } from "@/lib/validation";
+import { CONTACT, EVENT } from "@/lib/event";
 
 export const runtime = "nodejs";
 
@@ -84,7 +85,58 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: false, error: "Unable to save your registration right now." }, { status: 502 });
     }
 
-    const safeName = escapeHtml(values.name);
+    const firstName = values.name.trim().split(/\s+/)[0] || values.name;
+    const safeName = escapeHtml(firstName);
+    const eventDate = "December 17th – 18th, 2026";
+    const eventVenue = EVENT.venue;
+    const templateUrl = new URL("/img/Template.png", request.url).toString();
+    const safeTemplateUrl = escapeHtml(templateUrl);
+    const address = "Plot 4–6, Block 1, Industrial Opic Estate, Agbara, Ogun State";
+    const emailContent = {
+      text: `Hi ${firstName},
+
+Your registration is confirmed! 🎉
+
+You're officially on the guest list for The RED Flavour Fest, brought to you by Sedaap Supreme! Get ready for two exciting days of flavour, aroma, music, games and unforgettable moments as you experience the delicious taste of the NEW Sedaap Supreme RED Noodles.
+
+Come ready to party, play, connect and savour something deliciously different!
+
+Event: The RED Flavour Fest
+Date: ${eventDate}
+Venue: ${eventVenue}
+
+Get ready to turn up the flavour!
+
+Team Sedaap Supreme
+
+${address}
+© 2026 Sedaap Supreme Noodles. All Rights Reserved.`,
+      html: `
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;">
+          <tr>
+            <td align="center" style="padding:0 12px;">
+              <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" background="${safeTemplateUrl}" style="width:100%;max-width:600px;background-color:#ffffff;background-image:url('${safeTemplateUrl}');background-repeat:no-repeat;background-position:top center;background-size:100% auto;font-family:Arial,Helvetica,sans-serif;color:#171717;">
+                <tr>
+                  <td align="center" style="padding:340px 32px 36px;text-align:center;">
+                    <p style="margin:0 0 24px;font-size:18px;line-height:1.5;">Hi ${safeName},</p>
+                    <p style="margin:0 0 20px;font-size:26px;line-height:1.2;font-weight:700;color:#e30613;">Your registration is confirmed! 🎉</p>
+                    <p style="margin:0 0 16px;font-size:16px;line-height:1.65;">You're officially on the guest list for The RED Flavour Fest, brought to you by Sedaap Supreme! Get ready for two exciting days of flavour, aroma, music, games and unforgettable moments as you experience the delicious taste of the NEW Sedaap Supreme RED Noodles.</p>
+                    <p style="margin:0 0 24px;font-size:16px;line-height:1.65;">Come ready to party, play, connect and savour something deliciously different!</p>
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto 26px;font-size:16px;line-height:1.7;text-align:center;">
+                      <tr><td style="padding-right:8px;font-weight:700;">Event:</td><td>The RED Flavour Fest</td></tr>
+                      <tr><td style="padding-right:8px;font-weight:700;">Date:</td><td>${eventDate}</td></tr>
+                      <tr><td style="padding-right:8px;font-weight:700;">Venue:</td><td>${escapeHtml(eventVenue)}</td></tr>
+                    </table>
+                    <p style="margin:0 0 44px;font-size:18px;line-height:1.5;font-weight:700;">Get ready to turn up the flavour!</p>
+                    <p style="margin:0 0 34px;font-size:16px;line-height:1.5;">Team Sedaap Supreme</p>
+                    <p style="margin:0;font-size:12px;line-height:1.6;color:#555555;">${CONTACT.company} · ${address}<br>&copy; 2026 Sedaap Supreme Noodles. All Rights Reserved.</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>`,
+    };
     const emailResponse = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -95,8 +147,7 @@ export async function POST(request: Request) {
         from: resendFrom,
         to: [values.email],
         subject: "Your Sedaap Supreme RED Flavour Fest registration",
-        text: `Hi ${values.name},\n\nYour registration is confirmed. We’ll see you at Unilag.\n\nSedaap Supreme RED Flavour Fest`,
-        html: `<p>Hi ${safeName},</p><p>Your registration is confirmed. We’ll see you at <strong>Unilag</strong>.</p><p>Sedaap Supreme RED Flavour Fest</p>`,
+        ...emailContent,
       }),
       signal: AbortSignal.timeout(10_000),
     });
