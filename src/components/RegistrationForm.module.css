@@ -1,0 +1,199 @@
+.wrap {
+  position: relative;
+  width: min(100%, 640px);
+  scroll-margin-top: 6rem;
+}
+
+.bubble {
+  position: relative;
+  z-index: 0;
+  width: 92%;
+  margin: 0 auto -3.4rem;
+  padding: 1.6rem 1.8rem 4.6rem;
+  background: var(--ink);
+  color: #fff;
+  text-align: center;
+  font-size: clamp(1rem, 1.35vw, 1.45rem);
+  clip-path: polygon(3% 0, 100% 6%, 97% 100%, 0 94%);
+  transform-origin: 50% 100%;
+}
+
+.burst {
+  position: relative;
+  z-index: 1;
+  padding: clamp(2.4rem, 4vw, 3.6rem) clamp(2.4rem, 4.2vw, 4.2rem) clamp(2.6rem, 4vw, 3.6rem);
+  color: var(--ink);
+}
+
+.burstSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: -1;
+}
+
+.form {
+  position: relative;
+}
+
+.field {
+  margin-bottom: 0.55rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: end;
+  column-gap: 0.55rem;
+}
+
+.label {
+  font-size: clamp(1.05rem, 1.55vw, 1.6rem);
+  white-space: nowrap;
+  padding-bottom: 0.25rem;
+  cursor: pointer;
+}
+
+.inputWrap {
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: 700 clamp(1rem, 1.3vw, 1.3rem) / 1.4 var(--font-body);
+  color: var(--ink);
+  padding: 0.3rem 0.1rem 0.25rem;
+  border-radius: 0;
+  outline: none;
+}
+
+.input:-webkit-autofill,
+.input:-webkit-autofill:hover,
+.input:-webkit-autofill:focus,
+.input:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--ink);
+  -webkit-box-shadow: 0 0 0 1000px transparent inset;
+  box-shadow: 0 0 0 1000px transparent inset;
+  transition: background-color 9999s ease-out 0s;
+}
+
+.line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--ink);
+}
+.line::after {
+  content: "";
+  position: absolute;
+  inset: -1px 0;
+  height: 4px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.input:focus + .line::after {
+  transform: scaleX(1);
+}
+.input[aria-invalid="true"] + .line {
+  background: var(--red);
+  height: 3px;
+}
+
+.field:has(.input:focus) .label {
+  color: var(--red);
+}
+
+.error {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  font: 700 0.85rem / 1.3 var(--font-body);
+  color: #b00000;
+  padding-top: 0.25rem;
+}
+
+.honey {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.serverError {
+  min-height: 0;
+  text-align: center;
+  font: 700 0.9rem / 1.3 var(--font-body);
+  color: #b00000;
+}
+
+.submit {
+  display: block;
+  margin: 1.1rem auto 0;
+  min-width: 9.5rem;
+  height: 3.3rem;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 1.35rem;
+  cursor: pointer;
+  box-shadow: 0 5px 0 rgba(26, 26, 26, 0.9);
+}
+.submit:hover {
+  color: var(--red);
+}
+.submit:disabled {
+  cursor: progress;
+  opacity: 0.85;
+}
+
+.spinner {
+  display: inline-block;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  border: 3px solid rgba(26, 26, 26, 0.25);
+  border-top-color: var(--red);
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.success {
+  position: relative;
+  text-align: center;
+  padding: 1.2rem 0 0.4rem;
+}
+.success h3 {
+  font-size: clamp(1.7rem, 2.6vw, 2.6rem);
+  color: var(--red);
+  margin-bottom: 0.7rem;
+}
+.success p {
+  font-weight: 700;
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  line-height: 1.45;
+}
+
+.link {
+  margin-top: 1.2rem;
+  background: none;
+  border: 0;
+  font: 700 0.95rem var(--font-body);
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.link:hover {
+  color: var(--red);
+}
