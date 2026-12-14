@@ -116,9 +116,12 @@ ${address}
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;">
           <tr>
             <td align="center" style="padding:0 12px;">
-              <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" background="${safeTemplateUrl}" style="width:100%;max-width:600px;background-color:#ffffff;background-image:url('${safeTemplateUrl}');background-repeat:no-repeat;background-position:top center;background-size:100% auto;font-family:Arial,Helvetica,sans-serif;color:#171717;">
+              <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;font-family:Arial,Helvetica,sans-serif;color:#171717;">
                 <tr>
-                  <td align="center" style="padding:340px 32px 36px;text-align:center;">
+                  <td height="340" background="${safeTemplateUrl}" style="height:340px;background-color:#ffffff;background-image:url('${safeTemplateUrl}');background-repeat:no-repeat;background-position:top center;background-size:100% auto;font-size:0;line-height:0;">&nbsp;</td>
+                </tr>
+                <tr>
+                  <td align="center" style="padding:42px 32px 36px;background:#ffffff;text-align:center;">
                     <p style="margin:0 0 24px;font-size:18px;line-height:1.5;">Hi ${safeName},</p>
                     <p style="margin:0 0 20px;font-size:26px;line-height:1.2;font-weight:700;color:#e30613;">Your registration is confirmed! 🎉</p>
                     <p style="margin:0 0 16px;font-size:16px;line-height:1.65;">You're officially on the guest list for The RED Flavour Fest, brought to you by Sedaap Supreme! Get ready for two exciting days of flavour, aroma, music, games and unforgettable moments as you experience the delicious taste of the NEW Sedaap Supreme RED Noodles.</p>
