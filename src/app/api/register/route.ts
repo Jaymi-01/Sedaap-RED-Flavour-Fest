@@ -96,17 +96,21 @@ export async function POST(request: Request) {
     const logoUrl = escapeHtml(new URL("/img/HEADER.png", assetBaseUrl).toString());
     const text = `Hi ${firstName},
 
-Your registration is confirmed! 🎉
+You're officially GOING RED!
 
-You're officially on the guest list for The RED Flavour Fest, brought to you by Sedaap Supreme! Get ready for two exciting days of flavour, aroma, music, games and unforgettable moments as you experience the delicious taste of the NEW Sedaap Supreme RED Noodles.
+Thank you for registering for the Sedaap Supreme RED Flavour Fest. We're excited to have you join us for two days of flavour, music, fun and unforgettable experiences!
 
-Come ready to party, play, connect and savour something deliciously different!
+Here are your event details:
 
-Event: The RED Flavour Fest
-Date: 17th - 18th December | 2PM
+Date: 17th - 18th December
+Time: 2pm
 Venue: Unilag
 
-Get ready to turn up the flavour!
+Get ready to experience the delightful taste of the NEW Sedaap Supreme RED Noodles, enjoy exciting activities and make amazing memories!
+
+Save the date. It's time to Switch Up Your Noodles. Go Red!
+
+See you there!
 
 
 
@@ -131,13 +135,15 @@ Seedap Supreme Noodles · Plot 4–6, Block 1, Industrial Opic Estate, Agbara, O
             <tr>
               <td align="center" style="padding:40px 36px 32px;background:#ffffff;font-size:16px;line-height:1.65;text-align:center;">
                 <p style="margin:0 0 20px;">Hi ${safeFirstName},</p>
-                <p style="margin:0 0 20px;font-weight:700;">Your registration is confirmed! 🎉</p>
-                <p style="margin:0 0 20px;">You're officially on the guest list for The RED Flavour Fest, brought to you by Sedaap Supreme! Get ready for two exciting days of flavour, aroma, music, games and unforgettable moments as you experience the delicious taste of the NEW Sedaap Supreme RED Noodles.</p>
-                <p style="margin:0 0 24px;">Come ready to party, play, connect and savour something deliciously different!</p>
-                <p style="margin:0 0 4px;"><strong>Event:</strong> The RED Flavour Fest</p>
-                <p style="margin:0 0 4px;"><strong>Date:</strong> 17th - 18th December | 2PM</p>
+                <p style="margin:0 0 20px;font-weight:700;">You're officially GOING RED!</p>
+                <p style="margin:0 0 20px;">Thank you for registering for the Sedaap Supreme RED Flavour Fest. We're excited to have you join us for two days of flavour, music, fun and unforgettable experiences!</p>
+                <p style="margin:0 0 4px;font-weight:700;">Here are your event details:</p>
+                <p style="margin:20px 0 4px;"><strong>Date:</strong> 17th - 18th December</p>
+                <p style="margin:0 0 4px;"><strong>Time:</strong> 2pm</p>
                 <p style="margin:0 0 24px;"><strong>Venue:</strong> Unilag</p>
-                <p style="margin:0 0 40px;font-weight:700;">Get ready to turn up the flavour!</p>
+                <p style="margin:0 0 20px;">Get ready to experience the delightful taste of the NEW Sedaap Supreme RED Noodles, enjoy exciting activities and make amazing memories!</p>
+                <p style="margin:0 0 20px;">Save the date. It's time to Switch Up Your Noodles. Go Red!</p>
+                <p style="margin:0 0 40px;font-weight:700;">See you there!</p>
                 <p style="margin:0 0 2px;">Team Sedaap Supreme</p>
               </td>
             </tr>
