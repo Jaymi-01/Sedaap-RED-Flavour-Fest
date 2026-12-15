@@ -106,11 +106,9 @@ export const CONTACT = {
   note: "For more enquiries, send us a DM on our social media platforms.",
 } as const;
 
-/** Point these at the real brand handles before launch. */
 export const SOCIALS = [
-  { id: "tiktok", label: "TikTok", href: "https://www.tiktok.com/" },
-  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/" },
-  { id: "x", label: "X (Twitter)", href: "https://x.com/" },
-  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/" },
-  { id: "youtube", label: "YouTube", href: "https://www.youtube.com/" },
+  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/supremenoodlesng/" },
+  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/share/1Taj2S1UCR/" },
+  { id: "x", label: "X (Twitter)", href: "https://x.com/SSupremeNoodles" },
+  { id: "tiktok", label: "TikTok", href: "https://vm.tiktok.com/ZS9ymK85pcGNe-5yMOW/" },
 ] as const;
