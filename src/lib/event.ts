@@ -78,7 +78,7 @@ export interface LineupSlot {
 }
 
 export const LINEUP: LineupSlot[] = [
-  { id: "perf-1", role: "Music Performance", name: "Reekado Banks", day: "Performing 17th", image: "/img/REEKADOO BANKS.jpeg" },
+  { id: "perf-1", role: "Music Performance", name: "Rybeena", day: "Performing 17th", image: "/img/artist.jpg" },
   { id: "perf-2", role: "Music Performance", name: "Skales", day: "Performing 18th", image: "/img/SKALES.png" },
   { id: "dj", role: "DJ", name: "TBA", day: "Performing 18th", image: "/img/placeholder.png" },
   { id: "mc", role: "MC", name: "TBA", day: "Performing 18th", image: "/img/placeholder.png" },
