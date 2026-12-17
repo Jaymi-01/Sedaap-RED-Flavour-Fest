@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { normalizeRegistration, validateRegistration } from "@/lib/validation";
+import { sendSmtpMail } from "@/lib/smtp";
 
 export const runtime = "nodejs";
 
@@ -46,7 +47,11 @@ export async function POST(request: Request) {
     const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
     const resendApiKey = process.env.RESEND_API_KEY;
     const resendFrom = process.env.RESEND_FROM_EMAIL;
-    if (!webhookUrl || !resendApiKey || !resendFrom) {
+    const smtpConfigured = Boolean(
+      process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS
+        && (process.env.SMTP_FROM_EMAIL || resendFrom),
+    );
+    if (!webhookUrl || ((!resendApiKey || !resendFrom) && !smtpConfigured)) {
       console.error("[register] registration integrations are not fully configured");
       return NextResponse.json({ ok: false, error: "Registration is temporarily unavailable." }, { status: 503 });
     }
@@ -159,25 +164,47 @@ Seedap Supreme Noodles · Plot 4–6, Block 1, Industrial Opic Estate, Agbara, O
     </table>
   </body>
 </html>`;
-    const emailResponse = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${resendApiKey}`,
-      },
-      body: JSON.stringify({
-        from: resendFrom,
-        to: [values.email],
-        subject: "Your Sedaap Supreme RED Flavour Fest registration",
-        text,
-        html,
-      }),
-      signal: AbortSignal.timeout(10_000),
-    });
+    let emailSent = false;
+    if (resendApiKey && resendFrom) {
+      const emailResponse = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${resendApiKey}`,
+        },
+        body: JSON.stringify({
+          from: resendFrom,
+          to: [values.email],
+          subject: "Your Sedaap Supreme RED Flavour Fest registration",
+          text,
+          html,
+        }),
+        signal: AbortSignal.timeout(10_000),
+      });
 
-    if (!emailResponse.ok) {
-      const emailError = await emailResponse.text();
-      console.error("[register] Resend failed", { status: emailResponse.status, error: emailError.slice(0, 300) });
+      if (emailResponse.ok) {
+        emailSent = true;
+      } else {
+        const emailError = await emailResponse.text();
+        console.error("[register] Resend failed; trying SMTP fallback", { status: emailResponse.status, error: emailError.slice(0, 300) });
+      }
+    }
+
+    if (!emailSent && smtpConfigured) {
+      try {
+        await sendSmtpMail({
+          to: values.email,
+          subject: "Your Sedaap Supreme RED Flavour Fest registration",
+          text,
+          html,
+        });
+        emailSent = true;
+      } catch (error) {
+        console.error("[register] SMTP fallback failed", error);
+      }
+    }
+
+    if (!emailSent) {
       return NextResponse.json({ ok: false, error: "Registration saved, but we could not send the confirmation email." }, { status: 502 });
     }
 
