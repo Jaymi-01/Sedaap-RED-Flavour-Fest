@@ -31,9 +31,12 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: false, error: "Provide between 1 and 1000 recipients." }, { status: 400 });
     }
 
+    const forwardedHost = request.headers.get("x-forwarded-host")?.split(",")[0]?.trim()
+      ?? request.headers.get("host");
+    const requestBaseUrl = forwardedHost ? `https://${forwardedHost}` : "https://sedaapsupremenoodles.com";
     const assetBaseUrl = process.env.NEXT_PUBLIC_SITE_URL
       ?? process.env.SITE_URL
-      ?? (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : new URL(request.url).origin);
+      ?? (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : requestBaseUrl);
     const logoUrl = new URL("/img/HEADER.png", assetBaseUrl).toString();
     const recipients = (body.recipients as Recipient[]).map((recipient) => ({
       email: typeof recipient?.email === "string" ? recipient.email.trim().toLowerCase() : "",
