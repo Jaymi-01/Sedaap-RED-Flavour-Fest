@@ -14,6 +14,7 @@ import {
 } from "@/lib/validation";
 
 type Status = "idle" | "loading" | "success" | "error";
+const REGISTRATION_CLOSED = true;
 
 const FIELDS = [
   { name: "name", label: "Full Name:", type: "text", autoComplete: "name", inputMode: "text" },
@@ -53,6 +54,7 @@ export function RegistrationForm() {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (REGISTRATION_CLOSED) return;
     if (status === "loading") return;
     const errs = validateRegistration(values);
     if (Object.keys(errs).length) {
@@ -177,6 +179,9 @@ export function RegistrationForm() {
                 animate={shake ? { x: [0, -10, 9, -6, 4, 0] } : undefined}
                 transition={{ duration: 0.4 }}
               >
+                <p className={styles.serverError} role="status">
+                  This registration form is no longer receiving responses.
+                </p>
                 {FIELDS.map((f) => {
                   const id = `${uid}-${f.name}`;
                   const error = errors[f.name];
@@ -241,12 +246,12 @@ export function RegistrationForm() {
                 className={`sub ${styles.submit}`}
                 whileHover={{ scale: 1.08, rotate: -2 }}
                 whileTap={{ scale: 0.94 }}
-                disabled={status === "loading"}
+                disabled={REGISTRATION_CLOSED || status === "loading"}
               >
                 {status === "loading" ? (
                   <span className={styles.spinner} aria-label="Sending" />
                 ) : (
-                  "Submit"
+                  "Registration closed"
                 )}
               </motion.button>
             </motion.form>
