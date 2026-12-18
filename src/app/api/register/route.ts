@@ -3,6 +3,7 @@ import { normalizeRegistration, validateRegistration } from "@/lib/validation";
 import { sendSmtpMail } from "@/lib/smtp";
 
 export const runtime = "nodejs";
+const REGISTRATION_CLOSED = true;
 
 interface Payload {
   name?: unknown;
@@ -24,6 +25,10 @@ function escapeHtml(value: string) {
 
 export async function POST(request: Request) {
   try {
+    if (REGISTRATION_CLOSED) {
+      return NextResponse.json({ ok: false, error: "Registration is closed." }, { status: 410 });
+    }
+
     const body: unknown = await request.json();
     if (!body || typeof body !== "object" || Array.isArray(body)) {
       return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
