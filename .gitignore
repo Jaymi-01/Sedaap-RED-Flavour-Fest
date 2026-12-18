@@ -4,6 +4,6 @@ out
 next-env.d.ts
 *.tsbuildinfo
 .DS_Store
-.env
 GOOGLE_SHEETS_SETUP.md
 google-sheets-webhook.gs
+config.bat

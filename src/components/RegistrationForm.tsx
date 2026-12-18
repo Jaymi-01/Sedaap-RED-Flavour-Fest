@@ -174,14 +174,15 @@ export function RegistrationForm() {
               exit={{ opacity: 0 }}
               aria-describedby={`${uid}-status`}
             >
+              <p className={styles.serverError} role="status">
+                This registration form is no longer receiving responses.
+              </p>
+
               <motion.div
                 key={shake}
                 animate={shake ? { x: [0, -10, 9, -6, 4, 0] } : undefined}
                 transition={{ duration: 0.4 }}
               >
-                <p className={styles.serverError} role="status">
-                  This registration form is no longer receiving responses.
-                </p>
                 {FIELDS.map((f) => {
                   const id = `${uid}-${f.name}`;
                   const error = errors[f.name];
