@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "dev": "node init && next dev",
+    "build": "node init && next build",
+    "start": "node init && next start",
     "lint": "tsc --noEmit"
   },
   "dependencies": {
@@ -13,8 +13,10 @@
     "@fontsource/anton": "^5.3.1",
     "@fontsource/rammetto-one": "^5.3.1",
     "@fontsource/titan-one": "^5.3.1",
+    "dotenv": "^8.2.0",
     "framer-motion": "^15.0.2",
     "next": "^16.5.1",
+    "node-fetch": "^3.3.2",
     "nodemailer": "^10.6.7",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
